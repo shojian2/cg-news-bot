@@ -1,9 +1,9 @@
 name: Daily CG news
 
 on:
-  schedule:
-    # GitHub cron is UTC. 22:00 UTC = 07:00 JST.
-    - cron: "0 22 * * *"
+  # Disabled while using Antigravity scheduled execution (07:00 JST) without API billing.
+  # schedule:
+  #   - cron: "0 22 * * *"
   workflow_dispatch:
     inputs:
       provider:

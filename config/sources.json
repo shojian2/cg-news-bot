@@ -1,89 +1,192 @@
 {
   "llm": {
-    "provider": "openai",
-    "model": "gpt-5.6-luna",
+    "provider": "antigravity",
+    "model_tier": "pro",
+    "model": "gemini-4-neon",
     "reasoning_effort": "medium"
   },
   "lookback_days": 7,
-  "max_rss_items_per_feed": 8,
+  "max_rss_items_per_feed": 15,
+  "interests": [
+    "リアルタイムレンダリング",
+    "グラフィックスプログラミング",
+    "GPU API (Vulkan / DirectX 12 / Metal)",
+    "レイトレーシング / パストレーシング",
+    "ニューラルレンダリング / 3DGS",
+    "ジオメトリ処理 / メッシュレット",
+    "Unreal Engine / Unity / 自社ゲームエンジン技術",
+    "SIGGRAPH / HPG / EGSR / GDC 論文・講演資料",
+    "Blender / Houdini / Maya / Substance 3D / Foundry",
+    "OpenUSD / MaterialX / OCIO / glTF"
+  ],
+  "exclude_keywords": [
+    "PR:",
+    "Sponsored",
+    "Rumors",
+    "Rumor:",
+    "Leak:",
+    "Leaked"
+  ],
+  "custom_prompt": "一般的なAIニュースやハードウェアの噂・リークは除外し、CG・リアルタイムレンダリング・Unreal Engine・DCCツールの実務価値が高い一次情報（公式ブログ、論文ページ、カンファレンス公開資料、リリースノート、GitHub Releases）のみを厳選してください。",
   "x_accounts": [
-    {
-      "handle": "Blender",
-      "note": "Blender公式"
-    },
-    {
-      "handle": "sidefx",
-      "note": "Houdini / SideFX公式"
-    },
-    {
-      "handle": "UnrealEngine",
-      "note": "Unreal Engine公式"
-    },
-    {
-      "handle": "unity",
-      "note": "Unity公式"
-    },
-    {
-      "handle": "NVIDIAGameDev",
-      "note": "NVIDIA GameDev / RTX"
-    },
-    {
-      "handle": "TheKhronosGroup",
-      "note": "Vulkan / OpenXR / glTF"
-    },
-    {
-      "handle": "SIGGRAPH",
-      "note": "SIGGRAPH論文・イベント"
-    }
+    {"handle": "UnrealStudyInfo", "note": ""},
+    {"handle": "SebAaltonen", "note": ""},
+    {"handle": "GraphicsMeetup", "note": ""},
+    {"handle": "jendrikillner", "note": ""},
+    {"handle": "vivekgalatage", "note": ""},
+    {"handle": "ssh4net", "note": ""},
+    {"handle": "theredpix", "note": ""},
+    {"handle": "KennyPirman", "note": ""},
+    {"handle": "CantBeFaraz", "note": ""},
+    {"handle": "DrkFX", "note": ""},
+    {"handle": "joho_no_todai", "note": ""},
+    {"handle": "jettelly", "note": ""},
+    {"handle": "XorDev", "note": ""},
+    {"handle": "GhislainGir", "note": ""},
+    {"handle": "HPG_Conf", "note": ""},
+    {"handle": "HDRgameAnalysis", "note": ""},
+    {"handle": "tokufxug", "note": ""},
+    {"handle": "BryanNHolt", "note": ""},
+    {"handle": "_mamoniem", "note": ""},
+    {"handle": "MomentsInCG", "note": ""},
+    {"handle": "KostasAAA", "note": ""}
   ],
   "sites": [
+    {
+      "name": "Graphics Programming Weekly",
+      "url": "https://www.jendrikillner.com/",
+      "rss": "https://www.jendrikillner.com/index.xml",
+      "category": "real-time",
+      "enabled": true,
+      "note": "Jendrik Illner 氏の週次グラフィックスまとめ"
+    },
+    {
+      "name": "arXiv cs.GR (Graphics)",
+      "url": "https://arxiv.org/list/cs.GR/recent",
+      "rss": "https://rss.arxiv.org/rss/cs.GR",
+      "category": "research",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "name": "Unreal Engine Feed",
+      "url": "https://www.unrealengine.com/en-US/feed",
+      "rss": "https://www.unrealengine.com/en-US/rss",
+      "category": "engine",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "name": "NVIDIA Developer Blog",
+      "url": "https://developer.nvidia.com/blog/",
+      "rss": "https://developer.nvidia.com/blog/feed/",
+      "category": "real-time",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "name": "AMD GPUOpen",
+      "url": "https://gpuopen.com/",
+      "rss": "https://gpuopen.com/feed/",
+      "category": "real-time",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "name": "Microsoft DirectX Developer Blog",
+      "url": "https://devblogs.microsoft.com/directx/",
+      "rss": "https://devblogs.microsoft.com/directx/feed/",
+      "category": "real-time",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "name": "Khronos Group Blog",
+      "url": "https://www.khronos.org/blog/",
+      "rss": "https://www.khronos.org/blog/rss",
+      "category": "standards",
+      "enabled": true,
+      "note": ""
+    },
     {
       "name": "Blender Developers Blog",
       "url": "https://code.blender.org/",
       "rss": "https://code.blender.org/feed/",
-      "note": "Blender開発公式ブログ"
+      "category": "DCC",
+      "enabled": true,
+      "note": ""
     },
     {
-      "name": "CGChannel",
-      "url": "https://www.cgchannel.com/",
-      "rss": "https://www.cgchannel.com/feed/",
-      "note": "CG/VFX/DCCツールニュース"
+      "name": "OpenUSD Releases (GitHub)",
+      "url": "https://github.com/PixarAnimationStudios/OpenUSD/releases",
+      "rss": "https://github.com/PixarAnimationStudios/OpenUSD/releases.atom",
+      "category": "pipeline",
+      "enabled": true,
+      "note": ""
     },
     {
-      "name": "80 Level",
-      "url": "https://80.lv/",
-      "rss": "https://80.lv/articles/feed/",
-      "note": "リアルタイムCG・ゲームアート技術記事"
+      "name": "MaterialX Releases (GitHub)",
+      "url": "https://github.com/AcademySoftwareFoundation/MaterialX/releases",
+      "rss": "https://github.com/AcademySoftwareFoundation/MaterialX/releases.atom",
+      "category": "standards",
+      "enabled": true,
+      "note": ""
     },
     {
-      "name": "NVIDIA Technical Blog",
-      "url": "https://developer.nvidia.com/blog/",
-      "rss": "https://developer.nvidia.com/blog/feed/",
-      "note": "NVIDIAグラフィックス・AI技術ブログ"
+      "name": "OpenColorIO Releases (GitHub)",
+      "url": "https://github.com/AcademySoftwareFoundation/OpenColorIO/releases",
+      "rss": "https://github.com/AcademySoftwareFoundation/OpenColorIO/releases.atom",
+      "category": "pipeline",
+      "enabled": true,
+      "note": ""
     },
     {
-      "name": "Khronos Blog",
-      "url": "https://www.khronos.org/blog/",
-      "rss": "https://www.khronos.org/feeds/blog/",
-      "note": "Vulkan / OpenUSD / glTF"
+      "name": "glTF Releases (GitHub)",
+      "url": "https://github.com/KhronosGroup/glTF/releases",
+      "rss": "https://github.com/KhronosGroup/glTF/releases.atom",
+      "category": "standards",
+      "enabled": true,
+      "note": ""
     },
     {
-      "name": "Unreal Engine News",
-      "url": "https://www.unrealengine.com/en-US/feed",
-      "rss": "",
-      "note": "Unreal Engine公式ニュース"
-    },
-    {
-      "name": "Unity Blog",
-      "url": "https://unity.com/blog",
-      "rss": "",
-      "note": "Unity公式ブログ"
+      "name": "Blender Releases (GitHub)",
+      "url": "https://github.com/blender/blender/releases",
+      "rss": "https://github.com/blender/blender/releases.atom",
+      "category": "DCC",
+      "enabled": true,
+      "note": ""
     },
     {
       "name": "SideFX News",
       "url": "https://www.sidefx.com/community/",
-      "rss": "",
-      "note": "Houdini公式ニュース"
+      "rss": "https://www.sidefx.com/community/feed/",
+      "category": "DCC",
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "name": "CG Channel",
+      "url": "https://www.cgchannel.com/",
+      "rss": "https://www.cgchannel.com/feed/",
+      "category": "DCC",
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "name": "80 Level",
+      "url": "https://80.lv/",
+      "rss": "https://80.lv/articles/rss/",
+      "category": "real-time",
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "name": "CGWORLD.jp",
+      "url": "https://cgworld.jp/",
+      "rss": "https://cgworld.jp/feed",
+      "category": "DCC",
+      "enabled": false,
+      "note": ""
     }
   ]
 }

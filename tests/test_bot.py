@@ -118,9 +118,9 @@ class BotTests(unittest.TestCase):
     def test_default_repo_config_loads_cleanly(self):
         repo_config = Path(__file__).resolve().parent.parent / "config" / "sources.json"
         config = bot.load_config(repo_config)
-        self.assertIn(config["llm"]["provider"], llm_client.SUPPORTED_PROVIDERS)
+        self.assertIn(config["llm"]["provider"], (*llm_client.SUPPORTED_PROVIDERS, "antigravity"))
         self.assertTrue(config["llm"]["model"])
-        self.assertGreater(len(config["x_accounts"]), 0)
+        self.assertEqual(len(config["x_accounts"]), 21)
         self.assertGreater(len(config["sites"]), 0)
 
     def test_resolve_llm_settings_with_overrides(self):

@@ -160,14 +160,18 @@ def fetch_recent_rss_items(
     lookback_days: int = 7,
     max_items_per_feed: int = 8,
     exclude_urls: set[str] | None = None,
+    exclude_keywords: list[str] | None = None,
     timeout: int = 20,
 ) -> list[dict[str, str]]:
     """Fetch recent RSS/Atom entries from configured sites, skipping failures gracefully."""
     cutoff = now - timedelta(days=lookback_days)
     excluded = exclude_urls or set()
+    lower_keywords = [kw.strip().lower() for kw in (exclude_keywords or []) if kw.strip()]
     collected: list[dict[str, Any]] = []
 
     for site in sites:
+        if site.get("enabled", True) is False:
+            continue
         rss_url = str(site.get("rss", "")).strip()
         if not rss_url:
             continue
@@ -186,6 +190,9 @@ def fetch_recent_rss_items(
                 continue
             dt = entry.get("published_dt")
             if dt is None or dt < cutoff:
+                continue
+            haystack = f"{entry['title']} {entry.get('summary', '')}".lower()
+            if any(kw in haystack for kw in lower_keywords):
                 continue
             kept_for_feed.append(entry)
 

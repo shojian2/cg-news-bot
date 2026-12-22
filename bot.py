@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import re
@@ -379,7 +380,7 @@ def build_prompt(
         f"- {site.get('name', site.get('url', ''))}: {site.get('url', '')}"
         + (f" ({site['note']})" if site.get("note") else "")
         for site in config.get("sites", [])
-        if site.get("url")
+        if site.get("url") and site.get("enabled", True) is not False
     ]
 
     x_section = "\n".join(x_lines) if x_lines else "（指定なし）"
@@ -389,12 +390,20 @@ def build_prompt(
         if rss_items
         else "（RSSからの新着候補なし）"
     )
+    interests = config.get("interests") or []
+    custom_prompt = str(config.get("custom_prompt") or "").strip()
 
     return f"""
 現在日時は {now:%Y-%m-%d %H:%M} JST。対象期間は {start:%Y-%m-%d %H:%M} から {now:%Y-%m-%d %H:%M} JST（過去{lookback_days}日間）。
 
 CG、リアルタイムレンダリング、グラフィックスプログラミング、ゲームエンジン、DCCツール、制作パイプラインの日本語朝刊を作成してください。
 下記の「RSS取得済みの新着候補」と「監視対象Xアカウント・サイト」を優先的にチェックし、Web検索を使って各候補の公開日または実質更新日を一次情報で確認してください。
+
+関心領域:
+{json.dumps(interests, ensure_ascii=False)}
+
+追加方針:
+{custom_prompt or "なし"}
 
 監視対象のXアカウント（Web検索で `site:x.com/<handle>` 等を使って最近の重要ポスト・発表も確認）:
 {x_section}
@@ -467,6 +476,7 @@ def generate_digest(
         lookback_days=lookback_days,
         max_items_per_feed=max_rss_items,
         exclude_urls=exclude_urls,
+        exclude_keywords=config.get("exclude_keywords") or [],
     )
     prompt = build_prompt(
         now=current_time,
@@ -515,7 +525,102 @@ def update_recent_urls(state: dict[str, Any], digest: str) -> None:
     state["recent_urls"] = sorted(existing.values(), key=lambda item: item["seen_at"])[-200:]
 
 
-def main() -> int:
+def prepare_context() -> dict[str, Any]:
+    """Sync Slack directives, fetch recent RSS items, and return structured context for agent runs."""
+    slack_token = os.getenv("SLACK_BOT_TOKEN", "").strip()
+    channel_id = os.getenv("SLACK_CHANNEL_ID", DEFAULT_CHANNEL_ID)
+    owner_id = os.getenv("SLACK_OWNER_USER_ID", DEFAULT_OWNER_ID)
+
+    config = load_config()
+    state = load_state()
+
+    applied: list[str] = []
+    config_changed = False
+    if slack_token:
+        applied, config_changed = read_new_directives(
+            slack_token, channel_id, owner_id, state, config
+        )
+        save_state(state)
+        if config_changed:
+            save_config(config)
+
+    now = datetime.now(JST)
+    lookback_days = int(config.get("lookback_days", 7))
+    max_rss_items = int(config.get("max_rss_items_per_feed", 15))
+    exclude_urls = {
+        entry["url"] for entry in state.get("recent_urls", []) if entry.get("url")
+    }
+    rss_items = rss_fetcher.fetch_recent_rss_items(
+        config.get("sites", []),
+        now=now,
+        lookback_days=lookback_days,
+        max_items_per_feed=max_rss_items,
+        exclude_urls=exclude_urls,
+        exclude_keywords=config.get("exclude_keywords") or [],
+    )
+
+    return {
+        "now_jst": now.strftime("%Y-%m-%d %H:%M JST"),
+        "lookback_days": lookback_days,
+        "slack_connected": bool(slack_token),
+        "channel_id": channel_id,
+        "applied_directives": applied,
+        "config_changed": config_changed,
+        "interests": config.get("interests") or [],
+        "custom_prompt": config.get("custom_prompt") or "",
+        "guidance": state.get("guidance") or [],
+        "exclusions": state.get("exclusions") or [],
+        "deep_dive": state["deep_dive_queue"][0] if state.get("deep_dive_queue") else None,
+        "x_accounts": config.get("x_accounts") or [],
+        "enabled_sites": [
+            s for s in config.get("sites", []) if s.get("enabled", True) is not False
+        ],
+        "recent_urls": [e["url"] for e in state.get("recent_urls", []) if e.get("url")][-100:],
+        "rss_items": rss_items,
+    }
+
+
+def post_from_file(digest_path: Path) -> int:
+    """Post a pre-generated digest file to Slack and persist updated state."""
+    slack_token = require_env("SLACK_BOT_TOKEN")
+    channel_id = os.getenv("SLACK_CHANNEL_ID", DEFAULT_CHANNEL_ID)
+    digest = digest_path.read_text(encoding="utf-8").strip()
+    if not digest:
+        raise RuntimeError(f"Digest file is empty: {digest_path}")
+
+    state = load_state()
+    post_digest(slack_token, channel_id, digest)
+    update_recent_urls(state, digest)
+    if state["deep_dive_queue"]:
+        state["deep_dive_queue"].pop(0)
+    save_state(state)
+    print("Digest posted successfully.")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="CG News Bot")
+    parser.add_argument(
+        "--prepare",
+        action="store_true",
+        help="Sync Slack directives, fetch RSS candidates, and print JSON context for agent runs.",
+    )
+    parser.add_argument(
+        "--post",
+        type=Path,
+        metavar="DIGEST_FILE",
+        help="Post a generated digest markdown/text file to Slack and update state.",
+    )
+    args = parser.parse_args(argv)
+
+    if args.prepare:
+        context = prepare_context()
+        print(json.dumps(context, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.post is not None:
+        return post_from_file(args.post)
+
     dry_run = is_truthy(os.getenv("DRY_RUN"))
     slack_token = os.getenv("SLACK_BOT_TOKEN", "").strip()
     if not dry_run and not slack_token:
