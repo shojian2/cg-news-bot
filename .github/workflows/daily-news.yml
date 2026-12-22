@@ -2,9 +2,29 @@ name: Daily CG news
 
 on:
   schedule:
-    # GitHub cron is UTC. 00:00 UTC = 09:00 JST.
-    - cron: "0 0 * * *"
+    # GitHub cron is UTC. 22:00 UTC = 07:00 JST.
+    - cron: "0 22 * * *"
   workflow_dispatch:
+    inputs:
+      provider:
+        description: "一時的に上書きするLLMプロバイダ（空欄なら config/sources.json を使用）"
+        required: false
+        type: choice
+        options:
+          - ""
+          - openai
+          - gemini
+          - anthropic
+      model:
+        description: "一時的に上書きするモデル名（例: gpt-5.6-luna, gemini-2.5-pro, claude-sonnet-4-6）"
+        required: false
+        type: string
+        default: ""
+      dry_run:
+        description: "Slackに投稿せずログ出力のみでテスト実行する"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -30,19 +50,28 @@ jobs:
       - name: Generate and post digest
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
-          OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-5.6-luna' }}
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER || '' }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL || '' }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || '' }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL || '' }}
           SLACK_CHANNEL_ID: ${{ vars.SLACK_CHANNEL_ID || 'C0BF1N5GDFV' }}
           SLACK_OWNER_USER_ID: ${{ vars.SLACK_OWNER_USER_ID || 'U01MSCG4RUJ' }}
+          OVERRIDE_LLM_PROVIDER: ${{ inputs.provider || '' }}
+          OVERRIDE_LLM_MODEL: ${{ inputs.model || '' }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
         run: python main.py
 
-      - name: Persist preferences and history
+      - name: Persist preferences and config
+        if: inputs.dry_run != true
         run: |
-          if git diff --quiet -- state/preferences.json; then
+          if git diff --quiet -- state/preferences.json config/sources.json; then
             exit 0
           fi
           git config user.name "cg-news-bot"
           git config user.email "cg-news-bot@users.noreply.github.com"
-          git add state/preferences.json
-          git commit -m "Update news bot state"
+          git add state/preferences.json config/sources.json
+          git commit -m "Update news bot state and config"
           git push

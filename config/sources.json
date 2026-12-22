@@ -1,0 +1,89 @@
+{
+  "llm": {
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "reasoning_effort": "medium"
+  },
+  "lookback_days": 7,
+  "max_rss_items_per_feed": 8,
+  "x_accounts": [
+    {
+      "handle": "Blender",
+      "note": "Blender公式"
+    },
+    {
+      "handle": "sidefx",
+      "note": "Houdini / SideFX公式"
+    },
+    {
+      "handle": "UnrealEngine",
+      "note": "Unreal Engine公式"
+    },
+    {
+      "handle": "unity",
+      "note": "Unity公式"
+    },
+    {
+      "handle": "NVIDIAGameDev",
+      "note": "NVIDIA GameDev / RTX"
+    },
+    {
+      "handle": "TheKhronosGroup",
+      "note": "Vulkan / OpenXR / glTF"
+    },
+    {
+      "handle": "SIGGRAPH",
+      "note": "SIGGRAPH論文・イベント"
+    }
+  ],
+  "sites": [
+    {
+      "name": "Blender Developers Blog",
+      "url": "https://code.blender.org/",
+      "rss": "https://code.blender.org/feed/",
+      "note": "Blender開発公式ブログ"
+    },
+    {
+      "name": "CGChannel",
+      "url": "https://www.cgchannel.com/",
+      "rss": "https://www.cgchannel.com/feed/",
+      "note": "CG/VFX/DCCツールニュース"
+    },
+    {
+      "name": "80 Level",
+      "url": "https://80.lv/",
+      "rss": "https://80.lv/articles/feed/",
+      "note": "リアルタイムCG・ゲームアート技術記事"
+    },
+    {
+      "name": "NVIDIA Technical Blog",
+      "url": "https://developer.nvidia.com/blog/",
+      "rss": "https://developer.nvidia.com/blog/feed/",
+      "note": "NVIDIAグラフィックス・AI技術ブログ"
+    },
+    {
+      "name": "Khronos Blog",
+      "url": "https://www.khronos.org/blog/",
+      "rss": "https://www.khronos.org/feeds/blog/",
+      "note": "Vulkan / OpenUSD / glTF"
+    },
+    {
+      "name": "Unreal Engine News",
+      "url": "https://www.unrealengine.com/en-US/feed",
+      "rss": "",
+      "note": "Unreal Engine公式ニュース"
+    },
+    {
+      "name": "Unity Blog",
+      "url": "https://unity.com/blog",
+      "rss": "",
+      "note": "Unity公式ブログ"
+    },
+    {
+      "name": "SideFX News",
+      "url": "https://www.sidefx.com/community/",
+      "rss": "",
+      "note": "Houdini公式ニュース"
+    }
+  ]
+}
