@@ -2,6 +2,39 @@
   "deep_dive_queue": [],
   "exclusions": [],
   "guidance": [],
-  "last_slack_ts": "0",
-  "recent_urls": []
+  "last_slack_ts": "1797955814.575469",
+  "recent_urls": [
+    {
+      "seen_at": 1797956635,
+      "url": "https://github.com/NVIDIA-RTX/Whitepapers/blob/main/blogs_demos/forest_blog/README.md"
+    },
+    {
+      "seen_at": 1797956635,
+      "url": "https://www.khronos.org/news/archives/vulkan-sdk-1.4.370-released-shader-abort-tools-major-kosmickrisp-improvements-enhanced-monitor-layer-and-new-extensions"
+    },
+    {
+      "seen_at": 1797956635,
+      "url": "https://developer.nvidia.com/blog/whats-new-for-game-developers-directx-shader-model-6-10-and-rtx-mega-geometry/"
+    },
+    {
+      "seen_at": 1797956635,
+      "url": "https://code.blender.org/2026/12/story-tools/"
+    },
+    {
+      "seen_at": 1797956635,
+      "url": "https://gpuopen.com/learn/unity-fsr/"
+    },
+    {
+      "seen_at": 1797956635,
+      "url": "https://arxiv.org/abs/2612.31944"
+    },
+    {
+      "seen_at": 1797956635,
+      "url": "https://arxiv.org/abs/2612.34364"
+    },
+    {
+      "seen_at": 1797956635,
+      "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
+    }
+  ]
 }
