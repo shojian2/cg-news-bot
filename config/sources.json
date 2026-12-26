@@ -49,7 +49,15 @@
     {"handle": "BryanNHolt", "note": ""},
     {"handle": "_mamoniem", "note": ""},
     {"handle": "MomentsInCG", "note": ""},
-    {"handle": "KostasAAA", "note": ""}
+    {"handle": "KostasAAA", "note": ""},
+    {"handle": "zeuxcg", "note": "Arseny Kapoulkine / meshoptimizer・メッシュレット・GPU最適化"},
+    {"handle": "aras_p", "note": "Aras Pranckevičius / Blender・レンダリング最適化・3DGS検証"},
+    {"handle": "erichaines", "note": "Eric Haines / Real-Time Rendering・SIGGRAPH・レイトレーシング"},
+    {"handle": "Reedbeta", "note": "Nathan Reed / NVIDIA Graphics Research"},
+    {"handle": "Atrix256", "note": "Alan Wolfe / サンプリング・ニューラルシェーディング"},
+    {"handle": "janusch_patas", "note": "MrNeRF / 3DGS・ニューラルレンダリング論文・OSS実装"},
+    {"handle": "SideFX", "note": "SideFX Houdini公式"},
+    {"handle": "Substance3D", "note": "Adobe Substance 3D公式"}
   ],
   "sites": [
     {
@@ -101,12 +109,84 @@
       "note": ""
     },
     {
+      "name": "PIX on Windows Blog",
+      "url": "https://devblogs.microsoft.com/pix/",
+      "rss": "https://devblogs.microsoft.com/pix/feed/",
+      "category": "real-time",
+      "enabled": true,
+      "note": "DirectX / PIX GPUプロファイリング・BVH・シェーダーデバッグ"
+    },
+    {
       "name": "Khronos Group Blog",
       "url": "https://www.khronos.org/blog/",
       "rss": "https://www.khronos.org/blog/rss",
       "category": "standards",
       "enabled": true,
       "note": ""
+    },
+    {
+      "name": "Vulkan-Docs Releases (GitHub)",
+      "url": "https://github.com/KhronosGroup/Vulkan-Docs/releases",
+      "rss": "https://github.com/KhronosGroup/Vulkan-Docs/releases.atom",
+      "category": "standards",
+      "enabled": true,
+      "note": "Vulkan仕様・新拡張リリース"
+    },
+    {
+      "name": "Shader Slang Releases (GitHub)",
+      "url": "https://github.com/shader-slang/slang/releases",
+      "rss": "https://github.com/shader-slang/slang/releases.atom",
+      "category": "real-time",
+      "enabled": true,
+      "note": "Khronos Slang シェーダー言語・コンパイラ更新"
+    },
+    {
+      "name": "DirectXShaderCompiler Releases (GitHub)",
+      "url": "https://github.com/microsoft/DirectXShaderCompiler/releases",
+      "rss": "https://github.com/microsoft/DirectXShaderCompiler/releases.atom",
+      "category": "real-time",
+      "enabled": true,
+      "note": "DXC (HLSL / SPIR-V) コンパイラ更新"
+    },
+    {
+      "name": "meshoptimizer Releases (GitHub)",
+      "url": "https://github.com/zeux/meshoptimizer/releases",
+      "rss": "https://github.com/zeux/meshoptimizer/releases.atom",
+      "category": "real-time",
+      "enabled": true,
+      "note": "メッシュレット・ジオメトリ最適化ライブラリ"
+    },
+    {
+      "name": "RenderDoc Releases (GitHub)",
+      "url": "https://github.com/baldurk/renderdoc/releases",
+      "rss": "https://github.com/baldurk/renderdoc/releases.atom",
+      "category": "real-time",
+      "enabled": true,
+      "note": "グラフィックスデバッガ更新"
+    },
+    {
+      "name": "Self Shadow Blog",
+      "url": "https://blog.selfshadow.com/",
+      "rss": "https://blog.selfshadow.com/feed/",
+      "category": "research",
+      "enabled": true,
+      "note": "SIGGRAPH Advances in Real-Time Rendering 講演資料・リンク集"
+    },
+    {
+      "name": "Traverse Research Blog",
+      "url": "https://blog.traverseresearch.nl/",
+      "rss": "https://blog.traverseresearch.nl/feed",
+      "category": "real-time",
+      "enabled": true,
+      "note": "リアルタイムレイトレーシング・GPU技術ブログ"
+    },
+    {
+      "name": "Aras Pranckevičius Blog",
+      "url": "https://aras-p.info/",
+      "rss": "https://aras-p.info/atom.xml",
+      "category": "DCC",
+      "enabled": true,
+      "note": "Blender開発・レンダリング高速化・3DGS検証"
     },
     {
       "name": "Blender Developers Blog",
@@ -141,6 +221,46 @@
       "note": ""
     },
     {
+      "name": "OpenVDB Releases (GitHub)",
+      "url": "https://github.com/AcademySoftwareFoundation/openvdb/releases",
+      "rss": "https://github.com/AcademySoftwareFoundation/openvdb/releases.atom",
+      "category": "pipeline",
+      "enabled": true,
+      "note": "OpenVDB / NanoVDB / fVDB リリース"
+    },
+    {
+      "name": "OpenImageIO Releases (GitHub)",
+      "url": "https://github.com/AcademySoftwareFoundation/OpenImageIO/releases",
+      "rss": "https://github.com/AcademySoftwareFoundation/OpenImageIO/releases.atom",
+      "category": "pipeline",
+      "enabled": true,
+      "note": "VFXテクスチャ・画像I/O基盤リリース"
+    },
+    {
+      "name": "Maya-USD Releases (GitHub)",
+      "url": "https://github.com/Autodesk/maya-usd/releases",
+      "rss": "https://github.com/Autodesk/maya-usd/releases.atom",
+      "category": "DCC",
+      "enabled": true,
+      "note": "Autodesk Maya USDプラグイン更新"
+    },
+    {
+      "name": "Intel Open Image Denoise Releases (GitHub)",
+      "url": "https://github.com/RenderKit/oidn/releases",
+      "rss": "https://github.com/RenderKit/oidn/releases.atom",
+      "category": "DCC",
+      "enabled": true,
+      "note": "Cycles / Karma / Arnold 等採用レイトレデノイザ更新"
+    },
+    {
+      "name": "Intel Embree Releases (GitHub)",
+      "url": "https://github.com/RenderKit/embree/releases",
+      "rss": "https://github.com/RenderKit/embree/releases.atom",
+      "category": "DCC",
+      "enabled": true,
+      "note": "レイトレーシングカーネル更新"
+    },
+    {
       "name": "glTF Releases (GitHub)",
       "url": "https://github.com/KhronosGroup/glTF/releases",
       "rss": "https://github.com/KhronosGroup/glTF/releases.atom",
@@ -157,12 +277,12 @@
       "note": ""
     },
     {
-      "name": "SideFX News",
-      "url": "https://www.sidefx.com/community/",
-      "rss": "https://www.sidefx.com/community/feed/",
+      "name": "SideFX Houdini Changelog & What's New",
+      "url": "https://www.sidefx.com/changelog/",
+      "rss": "",
       "category": "DCC",
-      "enabled": false,
-      "note": ""
+      "enabled": true,
+      "note": "Houdini 公式リリースノート・What's New (https://www.sidefx.com/whats-new/) Web検索巡回"
     },
     {
       "name": "CG Channel",

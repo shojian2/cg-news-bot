@@ -120,7 +120,9 @@ class BotTests(unittest.TestCase):
         config = bot.load_config(repo_config)
         self.assertIn(config["llm"]["provider"], (*llm_client.SUPPORTED_PROVIDERS, "antigravity"))
         self.assertTrue(config["llm"]["model"])
-        self.assertEqual(len(config["x_accounts"]), 21)
+        self.assertGreater(len(config["x_accounts"]), 0)
+        handles = [item["handle"].lower() for item in config["x_accounts"]]
+        self.assertEqual(len(handles), len(set(handles)))
         self.assertGreater(len(config["sites"]), 0)
 
     def test_resolve_llm_settings_with_overrides(self):
